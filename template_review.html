@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【実食レビュー】サービス名 — 料金・メニュー・口コミを正直に解説 | ごちメシLAB</title>
+<meta name="description" content="サービス名を実際に注文して試しました。料金・味・メニュー数・使いやすさをリアルな口コミとともに解説。メリット・デメリット・向いている人もまとめています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:     #E06B2B;
+    --orange-lt:  #FDF1E8;
+    --orange-md:  #F5C9A0;
+    --green:      #2D7A4F;
+    --green-lt:   #EBF5EE;
+    --red:        #C0392B;
+    --red-lt:     #FDECEA;
+    --gray-10:    #F8F7F5;
+    --gray-20:    #EEECE8;
+    --gray-40:    #BAB6AE;
+    --gray-70:    #706D66;
+    --dark:       #1A1815;
+    --serif:      'Noto Serif JP', serif;
+    --sans:       'Noto Sans JP', sans-serif;
+    --radius:     8px;
+    --shadow:     0 2px 16px rgba(0,0,0,.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--dark);
+    background: #FDFCFA;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* ========= HEADER ========= */
+  .site-header {
+    background: #fff;
+    border-bottom: 3px solid var(--orange);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px;
+  }
+  .site-logo {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 700;
+    color: var(--orange); text-decoration: none;
+    letter-spacing: .04em;
+  }
+  .site-logo span { color: var(--dark); }
+  .gnav { display: flex; gap: 24px; list-style: none; }
+  .gnav a { font-size: 13px; color: var(--gray-70); text-decoration: none; font-weight: 500; }
+  .gnav a:hover { color: var(--orange); }
+
+  /* ========= BREADCRUMB ========= */
+  .breadcrumb-wrap { background: var(--gray-10); padding: 10px 0; }
+  .breadcrumb {
+    max-width: 860px; margin: 0 auto; padding: 0 20px;
+    font-size: 12px; color: var(--gray-70);
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--gray-70); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--orange); text-decoration: underline; }
+  .breadcrumb .sep { color: var(--gray-40); }
+
+  /* ========= LAYOUT ========= */
+  .content-wrap {
+    max-width: 1060px; margin: 0 auto; padding: 40px 20px;
+    display: grid; grid-template-columns: 1fr 280px; gap: 48px;
+  }
+  main { min-width: 0; }
+
+  /* ========= ARTICLE HEADER ========= */
+  .article-meta {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    background: var(--orange); color: #fff;
+  }
+  .tag.green { background: var(--green); }
+  .tag.outline {
+    background: transparent; color: var(--orange);
+    border: 1.5px solid var(--orange);
+  }
+  .article-date { font-size: 12px; color: var(--gray-70); }
+  .article-update { font-size: 12px; color: var(--gray-40); }
+
+  h1.article-title {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700; line-height: 1.5;
+    margin-bottom: 20px; color: var(--dark);
+  }
+
+  .author-box {
+    display: flex; gap: 12px; align-items: center;
+    background: var(--gray-10); border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 28px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--orange-md); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .author-name { font-size: 13px; font-weight: 700; }
+  .author-desc { font-size: 11px; color: var(--gray-70); }
+
+  /* ========= HERO IMAGE ========= */
+  .hero-img {
+    width: 100%; aspect-ratio: 16/7; object-fit: cover;
+    border-radius: var(--radius); margin-bottom: 32px;
+    background: linear-gradient(135deg, #F5C9A0 0%, #FDECD9 50%, #F5C9A0 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: rgba(0,0,0,.15);
+  }
+
+  /* ========= SUMMARY BOX ========= */
+  .summary-box {
+    background: var(--orange-lt);
+    border: 2px solid var(--orange-md);
+    border-radius: var(--radius);
+    padding: 24px 28px; margin-bottom: 40px;
+  }
+  .summary-box h2 {
+    font-family: var(--serif); font-size: 17px; font-weight: 700;
+    color: var(--orange); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .summary-box ul { list-style: none; }
+  .summary-box li {
+    font-size: 14px; padding: 4px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .summary-box li::before { content: "✓"; color: var(--orange); font-weight: 700; flex-shrink: 0; }
+
+  /* ========= SCORE CARD ========= */
+  .score-card {
+    border: 2px solid var(--gray-20); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 40px;
+    box-shadow: var(--shadow);
+  }
+  .score-header {
+    background: var(--dark); color: #fff;
+    padding: 16px 24px; font-family: var(--serif);
+    font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .score-body { padding: 20px 24px; background: #fff; }
+  .score-overall {
+    display: flex; align-items: center; gap: 20px;
+    margin-bottom: 20px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--gray-20);
+  }
+  .score-num {
+    font-family: var(--serif); font-size: 56px; font-weight: 700;
+    color: var(--orange); line-height: 1;
+  }
+  .score-num span { font-size: 24px; color: var(--gray-40); }
+  .score-stars { font-size: 24px; color: var(--orange); }
+  .score-label { font-size: 13px; color: var(--gray-70); margin-top: 4px; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .score-item { display: flex; flex-direction: column; gap: 4px; }
+  .score-item-label { font-size: 12px; color: var(--gray-70); font-weight: 500; }
+  .score-bar-wrap {
+    height: 8px; background: var(--gray-20); border-radius: 4px; overflow: hidden;
+  }
+  .score-bar {
+    height: 100%; background: var(--orange);
+    border-radius: 4px; transition: width .6s ease;
+  }
+  .score-item-val { font-size: 12px; font-weight: 700; color: var(--dark); text-align: right; }
+
+  /* ========= SECTIONS ========= */
+  h2.section-title {
+    font-family: var(--serif); font-size: 22px; font-weight: 700;
+    border-left: 5px solid var(--orange); padding-left: 14px;
+    margin: 48px 0 20px; line-height: 1.4;
+  }
+  h3.sub-title {
+    font-family: var(--serif); font-size: 17px; font-weight: 700;
+    background: var(--gray-10);
+    padding: 10px 16px; border-radius: 6px;
+    margin: 28px 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h3.sub-title::before { content: "▶"; color: var(--orange); font-size: 12px; }
+
+  p { margin-bottom: 16px; }
+
+  /* ========= INFO TABLE ========= */
+  .info-table {
+    width: 100%; border-collapse: collapse;
+    margin-bottom: 32px; font-size: 14px;
+    box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden;
+  }
+  .info-table th {
+    background: var(--dark); color: #fff;
+    padding: 10px 16px; text-align: left;
+    font-weight: 600; white-space: nowrap; width: 140px;
+  }
+  .info-table td {
+    padding: 10px 16px; background: #fff;
+    border-bottom: 1px solid var(--gray-20);
+  }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table tr:nth-child(even) td { background: var(--gray-10); }
+
+  /* ========= REVIEW GALLERY ========= */
+  .review-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .review-img {
+    aspect-ratio: 1; background: var(--gray-20); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: var(--gray-40);
+  }
+  .review-caption { font-size: 12px; color: var(--gray-70); text-align: center; margin-top: 6px; }
+
+  /* ========= MERIT / DEMERIT ========= */
+  .merit-demerit {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 40px;
+  }
+  .merit-box, .demerit-box {
+    border-radius: var(--radius); padding: 20px;
+  }
+  .merit-box {
+    background: var(--green-lt); border: 2px solid #A8D5B5;
+  }
+  .demerit-box {
+    background: var(--red-lt); border: 2px solid #F0B8B4;
+  }
+  .merit-box h3, .demerit-box h3 {
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+    margin-bottom: 12px; display: flex; gap: 8px; align-items: center;
+  }
+  .merit-box h3 { color: var(--green); }
+  .demerit-box h3 { color: var(--red); }
+  .merit-box ul, .demerit-box ul { list-style: none; }
+  .merit-box li, .demerit-box li {
+    font-size: 14px; padding: 4px 0 4px 20px; position: relative;
+  }
+  .merit-box li::before {
+    content: "○"; position: absolute; left: 0;
+    color: var(--green); font-weight: 700;
+  }
+  .demerit-box li::before {
+    content: "△"; position: absolute; left: 0;
+    color: var(--red); font-weight: 700;
+  }
+
+  /* ========= PRICE TABLE ========= */
+  .price-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 32px;
+    font-size: 14px; box-shadow: var(--shadow);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .price-table thead th {
+    background: #2A2724; color: #fff;
+    padding: 12px 16px; text-align: center;
+  }
+  .price-table tbody td {
+    padding: 10px 16px; text-align: center;
+    border-bottom: 1px solid var(--gray-20); background: #fff;
+  }
+  .price-table tbody tr:nth-child(even) td { background: var(--gray-10); }
+  .price-highlight { color: var(--orange); font-weight: 700; }
+  .price-note { font-size: 12px; color: var(--gray-70); margin-top: 6px; }
+
+  /* ========= COMPARE TABLE ========= */
+  .compare-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 8px;
+    font-size: 13px; box-shadow: var(--shadow);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .compare-table thead th {
+    padding: 12px 10px; text-align: center; font-weight: 700;
+    font-size: 13px;
+  }
+  .compare-table thead th:first-child {
+    background: var(--gray-20); color: var(--gray-70);
+  }
+  .compare-table thead th.highlight {
+    background: var(--orange); color: #fff;
+  }
+  .compare-table thead th.other {
+    background: #2A2724; color: #fff;
+  }
+  .compare-table tbody td {
+    padding: 10px; text-align: center;
+    border-bottom: 1px solid var(--gray-20); background: #fff;
+  }
+  .compare-table tbody td:first-child {
+    background: var(--gray-10); font-weight: 600; text-align: left; padding-left: 16px;
+  }
+  .compare-table tbody td.best { color: var(--orange); font-weight: 700; }
+  .check { color: var(--green); font-size: 18px; }
+  .cross { color: var(--gray-40); font-size: 18px; }
+
+  /* ========= PERSON FIT ========= */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+  .fit-box {
+    border-radius: var(--radius); padding: 20px;
+    border: 2px solid transparent;
+  }
+  .fit-yes { background: var(--orange-lt); border-color: var(--orange-md); }
+  .fit-no { background: var(--gray-10); border-color: var(--gray-20); }
+  .fit-box h3 {
+    font-family: var(--serif); font-size: 14px; font-weight: 700;
+    margin-bottom: 10px; display: flex; gap: 8px;
+  }
+  .fit-yes h3 { color: var(--orange); }
+  .fit-no h3 { color: var(--gray-70); }
+  .fit-box ul { list-style: none; }
+  .fit-box li { font-size: 13px; padding: 3px 0 3px 18px; position: relative; }
+  .fit-yes li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+  .fit-no li::before { content: "×"; position: absolute; left: 0; color: var(--gray-40); font-weight: 700; }
+
+  /* ========= FAQ ========= */
+  .faq-list { margin-bottom: 40px; }
+  .faq-item {
+    border: 1px solid var(--gray-20); border-radius: var(--radius);
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 48px 16px 20px;
+    background: #fff; cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: flex-start; gap: 12px;
+    position: relative; user-select: none;
+  }
+  .faq-q .q-mark {
+    background: var(--orange); color: #fff;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .faq-q .arrow {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; color: var(--gray-40); transition: transform .3s;
+  }
+  .faq-item.open .faq-q .arrow { transform: translateY(-50%) rotate(180deg); }
+  .faq-a {
+    display: none; padding: 16px 20px 20px 56px;
+    background: var(--gray-10); font-size: 14px;
+    border-top: 1px solid var(--gray-20);
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-a .a-mark { color: var(--green); font-weight: 700; margin-right: 8px; }
+
+  /* ========= CTA BLOCK ========= */
+  .cta-block {
+    background: linear-gradient(135deg, #2A1F15 0%, #3D2B1A 100%);
+    border-radius: 12px; padding: 32px 36px;
+    text-align: center; margin: 40px 0; color: #fff;
+  }
+  .cta-block h2 {
+    font-family: var(--serif); font-size: 20px; font-weight: 700;
+    margin-bottom: 8px; color: #fff;
+  }
+  .cta-block p { font-size: 14px; color: rgba(255,255,255,.7); margin-bottom: 20px; }
+  .cta-campaign {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 6px; padding: 10px 20px; margin-bottom: 20px;
+    font-size: 13px; color: var(--orange-md);
+  }
+  .cta-btn {
+    display: inline-block; background: var(--orange);
+    color: #fff; font-weight: 700; font-size: 16px;
+    padding: 16px 40px; border-radius: 50px;
+    text-decoration: none; letter-spacing: .04em;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(224,107,43,.4);
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(224,107,43,.5); }
+  .cta-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 12px; }
+
+  /* ========= SUMMARY VERDICT ========= */
+  .verdict-box {
+    background: var(--orange-lt); border: 2px solid var(--orange);
+    border-radius: var(--radius); padding: 24px 28px; margin: 40px 0;
+  }
+  .verdict-box h2 {
+    font-family: var(--serif); font-size: 18px; color: var(--orange);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ========= SIDEBAR ========= */
+  aside.sidebar { position: sticky; top: 80px; height: fit-content; }
+  .sidebar-widget {
+    background: #fff; border: 1px solid var(--gray-20);
+    border-radius: var(--radius); padding: 20px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .widget-title {
+    font-family: var(--serif); font-size: 14px; font-weight: 700;
+    border-bottom: 2px solid var(--orange); padding-bottom: 8px;
+    margin-bottom: 14px; color: var(--dark);
+  }
+  .sidebar-rank { display: flex; flex-direction: column; gap: 12px; }
+  .rank-item { display: flex; gap: 10px; align-items: center; }
+  .rank-num {
+    width: 24px; height: 24px; border-radius: 4px;
+    background: var(--dark); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .rank-num.gold { background: #C9922A; }
+  .rank-num.silver { background: #8A8A8A; }
+  .rank-num.bronze { background: #9B7040; }
+  .rank-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .rank-info p { font-size: 11px; color: var(--gray-70); }
+  .sidebar-cta-btn {
+    display: block; background: var(--orange); color: #fff;
+    text-align: center; padding: 12px; border-radius: var(--radius);
+    font-weight: 700; font-size: 14px; text-decoration: none;
+    margin-top: 12px; transition: background .2s;
+  }
+  .sidebar-cta-btn:hover { background: #C85E22; }
+
+  /* ========= AD DISCLOSURE ========= */
+  .ad-disclosure {
+    font-size: 11px; color: var(--gray-40);
+    background: var(--gray-10); padding: 8px 14px;
+    border-radius: 4px; margin-bottom: 24px;
+  }
+
+  /* ========= RELATED ARTICLES ========= */
+  .related-articles { margin-top: 56px; padding-top: 32px; border-top: 2px solid var(--gray-20); }
+  .related-articles h2 {
+    font-family: var(--serif); font-size: 18px; margin-bottom: 20px;
+    color: var(--dark);
+  }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .related-card {
+    border: 1px solid var(--gray-20); border-radius: var(--radius);
+    overflow: hidden; text-decoration: none; color: var(--dark);
+    transition: box-shadow .2s, transform .2s;
+    background: #fff;
+  }
+  .related-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); transform: translateY(-2px); }
+  .related-thumb {
+    aspect-ratio: 16/9; background: var(--gray-20);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: var(--gray-40);
+  }
+  .related-content { padding: 12px; }
+  .related-content .tag { margin-bottom: 6px; }
+  .related-title { font-size: 13px; font-weight: 700; line-height: 1.5; }
+
+  /* ========= FOOTER ========= */
+  footer {
+    background: #1A1815; color: rgba(255,255,255,.6);
+    margin-top: 80px; padding: 40px 20px 20px;
+  }
+  .footer-inner { max-width: 1060px; margin: 0 auto; }
+  .footer-logo { font-family: var(--serif); font-size: 20px; color: var(--orange); margin-bottom: 8px; }
+  .footer-tagline { font-size: 12px; margin-bottom: 24px; color: rgba(255,255,255,.4); }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,.5); text-decoration: none; }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.3); border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 768px) {
+    .content-wrap { grid-template-columns: 1fr; gap: 32px; }
+    aside.sidebar { position: static; }
+    .merit-demerit, .fit-grid { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: repeat(2, 1fr); }
+    .related-grid { grid-template-columns: 1fr 1fr; }
+    .score-grid { grid-template-columns: 1fr; }
+    .gnav { display: none; }
+  }
+  @media (max-width: 480px) {
+    .related-grid { grid-template-columns: 1fr; }
+    .cta-block { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-logo">ごちメシ<span>LAB</span></a>
+    <nav>
+      <ul class="gnav">
+        <li><a href="/takushoku/">宅食</a></li>
+        <li><a href="/meal-kit/">ミールキット</a></li>
+        <li><a href="/otori-yose/">お取り寄せ</a></li>
+        <li><a href="/compare/">比較</a></li>
+        <li><a href="/campaign/">クーポン</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== BREADCRUMB ===== -->
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="/">ホーム</a>
+    <span class="sep">›</span>
+    <a href="/takushoku/">宅食・冷凍弁当</a>
+    <span class="sep">›</span>
+    <span>【記事タイトル】実食レビュー</span>
+  </nav>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="content-wrap">
+  <main>
+
+    <!-- 広告表記 -->
+    <p class="ad-disclosure">※本記事はアフィリエイト広告を含みます。掲載情報は取材・調査に基づくものですが、最新情報は公式サイトをご確認ください。</p>
+
+    <!-- アーティクルヘッダー -->
+    <div class="article-meta">
+      <span class="tag">実食レビュー</span>
+      <span class="tag green">宅食</span>
+      <span class="tag outline">一人暮らし向け</span>
+      <time class="article-date">2026年3月13日</time>
+      <span class="article-update">最終更新: 2026年3月13日</span>
+    </div>
+
+    <h1 class="article-title">【サービス名 実食レビュー】料金・メニュー・味を正直に評価。実際に注文してわかったこと</h1>
+
+    <!-- 著者 -->
+    <div class="author-box">
+      <div class="author-avatar">👨‍🍳</div>
+      <div>
+        <div class="author-name">ごちメシLAB 編集部 / 〇〇太郎</div>
+        <div class="author-desc">宅食・ミールキット40サービス以上を実食レビュー。管理栄養士監修のもと栄養バランスも検証。</div>
+      </div>
+    </div>
+
+    <!-- ヒーロー画像 -->
+    <div class="hero-img">🍱</div>
+
+    <!-- サマリーボックス（結論ファースト） -->
+    <div class="summary-box">
+      <h2>🔍 この記事でわかること</h2>
+      <ul>
+        <li>サービス名の料金・プラン構成と1食あたりの単価</li>
+        <li>実際に試したメニューの味・量・見た目のリアルな感想</li>
+        <li>メリット・デメリットを包み隠さず解説</li>
+        <li>「向いている人」「向かない人」を具体的に整理</li>
+        <li>お得な初回クーポン・キャンペーン情報（2026年3月最新）</li>
+      </ul>
+    </div>
+
+    <!-- 総合評価スコア -->
+    <div class="score-card">
+      <div class="score-header">🏆 ごちメシLAB 総合評価スコア（サービス名）</div>
+      <div class="score-body">
+        <div class="score-overall">
+          <div>
+            <div class="score-num">4.2<span>/5</span></div>
+            <div class="score-stars">★★★★☆</div>
+            <div class="score-label">総合スコア</div>
+          </div>
+          <div style="flex:1">
+            <p style="font-size:14px; color:var(--gray-70);">コスパと使いやすさのバランスが取れたサービス。特に一人暮らしの方に向いています。</p>
+          </div>
+        </div>
+        <div class="score-grid">
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">味・品質</span><span class="score-item-val">4.5</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:90%"></div></div>
+          </div>
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">価格・コスパ</span><span class="score-item-val">3.8</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:76%; background:var(--green)"></div></div>
+          </div>
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">使いやすさ</span><span class="score-item-val">4.0</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:80%"></div></div>
+          </div>
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">メニューの多さ</span><span class="score-item-val">4.5</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:90%; background:var(--green)"></div></div>
+          </div>
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">続けやすさ</span><span class="score-item-val">4.0</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:80%"></div></div>
+          </div>
+          <div class="score-item">
+            <div style="display:flex; justify-content:space-between"><span class="score-item-label">配送・梱包</span><span class="score-item-val">4.2</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:84%; background:var(--green)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== サービス基本情報 ===== -->
+    <h2 class="section-title">サービス名とは？基本情報を整理</h2>
+    <p>サービス名は〇〇年創業の宅食サービスです。〜という特徴があり、特に〜な人から支持されています。<br>まず基本スペックを確認しましょう。</p>
+
+    <table class="info-table">
+      <tbody>
+        <tr><th>サービス名</th><td>〇〇〇（株式会社〇〇〇）</td></tr>
+        <tr><th>対応エリア</th><td>全国（一部地域を除く）</td></tr>
+        <tr><th>料金（税込）</th><td>1食 〇〇〇円〜〇〇〇円</td></tr>
+        <tr><th>最低注文数</th><td>〇食〜</td></tr>
+        <tr><th>送料</th><td>〇〇〇円（〇〇円以上で無料）</td></tr>
+        <tr><th>配送方法</th><td>冷凍宅配 / 定期 or 都度</td></tr>
+        <tr><th>支払方法</th><td>クレジットカード / 口座振替 / etc.</td></tr>
+        <tr><th>解約</th><td>Webからいつでも可能（縛りなし）</td></tr>
+        <tr><th>初回特典</th><td>初回〇〇〇円割引 / 無料お試しセットあり</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 中間CTA -->
+    <div class="cta-block">
+      <h2>📣 今なら初回〇〇〇円割引！</h2>
+      <p>キャンペーンは予告なく終了することがあります。気になる方はお早めに。</p>
+      <div class="cta-campaign">🎁 初回限定：〇〇〇円割引クーポン適用中（2026年3月現在）</div>
+      <a href="#" class="cta-btn">▶ 公式サイトで詳細を見る</a>
+      <p class="cta-note">※公式サイトに移動します。広告掲載のため本サイトに報酬が発生する場合があります。</p>
+    </div>
+
+    <!-- ===== 実食レビュー ===== -->
+    <h2 class="section-title">実際に試してみた！実食レビュー</h2>
+    <p>今回は〇月〇日に注文し、〇〇と〇〇、〇〇の3品を試しました。外箱の状態から食べ終わるまでの正直な感想をお伝えします。</p>
+
+    <h3 class="sub-title">実食した3品の外観・梱包状態</h3>
+    <div class="review-grid">
+      <div><div class="review-img">🍱</div><p class="review-caption">メニュー名①</p></div>
+      <div><div class="review-img">🍜</div><p class="review-caption">メニュー名②</p></div>
+      <div><div class="review-img">🥗</div><p class="review-caption">メニュー名③</p></div>
+    </div>
+    <p>梱包は〜でした。冷凍の状態も〜で、解凍方法は電子レンジ〇分と簡単。</p>
+
+    <h3 class="sub-title">味・量・温め後の見た目</h3>
+    <p>実際に食べてみると、〇〇は〜な味わいで〜でした。量は〜g前後で、男性にはやや少なめかもしれません（個人差あり）。<br>写真で見るよりも〜で、〜な印象を受けました。</p>
+
+    <!-- ===== メリット・デメリット ===== -->
+    <h2 class="section-title">メリット・デメリットを正直に解説</h2>
+    <div class="merit-demerit">
+      <div class="merit-box">
+        <h3>👍 メリット</h3>
+        <ul>
+          <li>メニューが〇〇品以上と豊富で飽きにくい</li>
+          <li>電子レンジ〇分で準備完了、洗い物不要</li>
+          <li>管理栄養士監修でカロリーや塩分が管理されている</li>
+          <li>スキップ・解約がWebから簡単にできる</li>
+          <li>初回割引クーポンでお試ししやすい</li>
+        </ul>
+      </div>
+      <div class="demerit-box">
+        <h3>👎 デメリット</h3>
+        <ul>
+          <li>1食〇〇〇円前後と外食より高め</li>
+          <li>冷凍庫のスペースが必要</li>
+          <li>味の好みには個人差あり（濃い味が好みの方には薄く感じる場合も）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== 料金詳細 ===== -->
+    <h2 class="section-title">料金・プランを詳しく解説</h2>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>プラン名</th>
+          <th>食数</th>
+          <th>合計金額（税込）</th>
+          <th>1食あたり</th>
+          <th>送料</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>スタンダード</td>
+          <td>7食</td>
+          <td class="price-highlight">4,586円</td>
+          <td class="price-highlight">655円</td>
+          <td>528円</td>
+        </tr>
+        <tr>
+          <td>たっぷり</td>
+          <td>14食</td>
+          <td class="price-highlight">8,908円</td>
+          <td class="price-highlight">636円</td>
+          <td>528円</td>
+        </tr>
+        <tr>
+          <td>まとめ買い</td>
+          <td>21食</td>
+          <td class="price-highlight">13,230円</td>
+          <td class="price-highlight">630円</td>
+          <td>無料</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="price-note">※価格は2026年3月現在の税込価格です。変更になる場合があります。最新情報は公式サイトでご確認ください。</p>
+
+    <!-- ===== 他社との比較 ===== -->
+    <h2 class="section-title">他サービスとの比較</h2>
+    <p>同ジャンルの主要サービスと主要スペックを比較しました。</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th class="highlight">サービス名（本記事）</th>
+          <th class="other">他社A</th>
+          <th class="other">他社B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1食あたり単価</td><td class="best">約〇〇〇円〜</td><td>約〇〇〇円〜</td><td>約〇〇〇円〜</td></tr>
+        <tr><td>メニュー数</td><td class="best">〇〇品以上</td><td>〇〇品以上</td><td>〇〇品以上</td></tr>
+        <tr><td>送料</td><td>〇〇〇円</td><td>〇〇〇円</td><td class="best">〇〇〇円</td></tr>
+        <tr><td>調理時間</td><td class="best">レンジ〇分</td><td>レンジ〇分</td><td>解凍〇分</td></tr>
+        <tr><td>縛り・解約</td><td><span class="check">✓</span>いつでも</td><td><span class="check">✓</span>いつでも</td><td><span class="cross">△</span>条件あり</td></tr>
+        <tr><td>初回特典</td><td class="best"><span class="check">✓</span>〇〇〇円引</td><td><span class="check">✓</span>〇〇〇円引</td><td><span class="cross">×</span>なし</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gray-70); margin-top:8px;">→ 詳しい比較は「<a href="/compare/xxx-vs-yyy/" style="color:var(--orange)">〇〇 vs △△ 徹底比較</a>」をご覧ください。</p>
+
+    <!-- ===== 向いている人 ===== -->
+    <h2 class="section-title">こんな人におすすめ / 向かない人</h2>
+    <div class="fit-grid">
+      <div class="fit-box fit-yes">
+        <h3>👍 おすすめな人</h3>
+        <ul>
+          <li>一人暮らしで自炊する時間がない方</li>
+          <li>ダイエット中でカロリー管理をしたい方</li>
+          <li>料理が苦手だが健康的な食事をしたい方</li>
+          <li>毎日の献立を考えるのが負担な方</li>
+        </ul>
+      </div>
+      <div class="fit-box fit-no">
+        <h3>❌ 向かない人</h3>
+        <ul>
+          <li>食費を極力抑えたい節約志向の強い方</li>
+          <li>濃い味付けやボリュームを求める方</li>
+          <li>調理の楽しみを大切にしたい方</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== FAQ ===== -->
+    <h2 class="section-title">よくある質問（FAQ）</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-mark">Q</span>
+          <span>初めての注文で失敗したくないのですが、どのプランから始めればいいですか？</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <span class="a-mark">A</span>
+          まずは最小単位の7食プランからお試しいただくのがおすすめです。送料はかかりますが、自分の好みのメニューがあるかどうかを確認してから継続するかどうか判断できます。
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-mark">Q</span>
+          <span>解約はかんたんにできますか？違約金は発生しますか？</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <span class="a-mark">A</span>
+          Webマイページからいつでも解約できます。違約金は発生しません。次回お届け日の〇日前までに手続きを完了する必要があります。
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-mark">Q</span>
+          <span>アレルギーがある場合は対応していますか？</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <span class="a-mark">A</span>
+          各メニューのアレルギー情報は公式サイトで確認できます。ただし、製造ラインでの混入リスクがある場合があるため、重篤なアレルギーがある方は必ず公式サイトや問い合わせフォームで確認してください。
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-mark">Q</span>
+          <span>一人暮らしだと冷凍庫に入りきらないか心配です。</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <span class="a-mark">A</span>
+          7食プランであれば一般的な一人暮らし用の冷蔵庫の冷凍室（〜30L程度）でも収納できることが多いです。14食以上の場合は事前にスペースを確認することをおすすめします。
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-mark">Q</span>
+          <span>クーポンはどこで入手できますか？</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <span class="a-mark">A</span>
+          公式サイトの申し込みページに初回割引が自動適用される場合がほとんどです。当サイトの「<a href="/campaign/xxx/" style="color:var(--orange)">〇〇クーポン情報</a>」もあわせてご確認ください。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== まとめ ===== -->
+    <h2 class="section-title">まとめ</h2>
+    <div class="verdict-box">
+      <h2>✅ 総評：こんな人にはおすすめです</h2>
+      <p>サービス名は、<strong>〜な方に特におすすめできるサービス</strong>です。</p>
+      <p>メニューの豊富さと使いやすさが際立っており、〜な点は他社と比べても優れていると感じました。一方で、〜という点は改善の余地があると感じましたが、〜な方には気にならないレベルです。</p>
+      <p>まずは初回クーポンを使ってお試しサイズから始めてみることをおすすめします。</p>
+    </div>
+
+    <!-- 最終CTA -->
+    <div class="cta-block">
+      <h2>🎁 初回割引クーポンでお得にスタート</h2>
+      <p>気になる方はまず公式サイトでメニューをチェックしてみてください。</p>
+      <div class="cta-campaign">✨ 初回〇〇〇円割引 ／ お試しセット対応中（2026年3月現在）</div>
+      <a href="#" class="cta-btn">▶ 公式サイトで申し込む</a>
+      <p class="cta-note">※本リンクはアフィリエイトリンクです。価格・特典は変更される場合があります。</p>
+    </div>
+
+    <!-- ===== 関連記事 ===== -->
+    <div class="related-articles">
+      <h2>📚 あわせて読みたい記事</h2>
+      <div class="related-grid">
+        <a href="/takushoku/ranking/" class="related-card">
+          <div class="related-thumb">🏆</div>
+          <div class="related-content">
+            <span class="tag">ランキング</span>
+            <p class="related-title">【2026年最新】宅食サービスおすすめランキングTOP10</p>
+          </div>
+        </a>
+        <a href="/compare/xxx-vs-yyy/" class="related-card">
+          <div class="related-thumb">⚖️</div>
+          <div class="related-content">
+            <span class="tag outline">比較</span>
+            <p class="related-title">〇〇 vs △△ どっちがいい？徹底比較</p>
+          </div>
+        </a>
+        <a href="/campaign/coupon/" class="related-card">
+          <div class="related-thumb">🎁</div>
+          <div class="related-content">
+            <span class="tag green">クーポン</span>
+            <p class="related-title">宅食・ミールキット 初回クーポン・割引まとめ【随時更新】</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+
+    <div class="sidebar-widget">
+      <div class="widget-title">🏆 宅食人気ランキング</div>
+      <div class="sidebar-rank">
+        <div class="rank-item">
+          <div class="rank-num gold">1</div>
+          <div class="rank-info">
+            <h4>サービスA</h4>
+            <p>味・コスパ最高バランス</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num silver">2</div>
+          <div class="rank-info">
+            <h4>サービスB</h4>
+            <p>メニュー数No.1</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num bronze">3</div>
+          <div class="rank-info">
+            <h4>サービスC</h4>
+            <p>コスパ重視派に人気</p>
+          </div>
+        </div>
+      </div>
+      <a href="/takushoku/ranking/" class="sidebar-cta-btn">全ランキングを見る →</a>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">🎁 今週の注目クーポン</div>
+      <p style="font-size:13px; color:var(--gray-70); margin-bottom:12px;">各サービスの初回割引をまとめました。</p>
+      <a href="/campaign/coupon/" class="sidebar-cta-btn" style="background:var(--green)">クーポン一覧を見る →</a>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">📖 よく読まれている記事</div>
+      <ul style="list-style:none; font-size:13px; line-height:2;">
+        <li><a href="#" style="color:var(--dark); text-decoration:none;">▷ 宅食ランキング2026年最新版</a></li>
+        <li><a href="#" style="color:var(--dark); text-decoration:none;">▷ ミールキット比較10社一覧</a></li>
+        <li><a href="#" style="color:var(--dark); text-decoration:none;">▷ ダイエット向け宅食おすすめ</a></li>
+        <li><a href="#" style="color:var(--dark); text-decoration:none;">▷ 一人暮らしの宅食コスパ比較</a></li>
+        <li><a href="#" style="color:var(--dark); text-decoration:none;">▷ 無料お試し可能なサービスまとめ</a></li>
+      </ul>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ごちメシLAB</div>
+    <div class="footer-tagline">食で、暮らしをちょっとよくする。</div>
+    <div class="footer-links">
+      <a href="/about/">運営者情報</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/disclaimer/">免責事項</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="/sitemap/">サイトマップ</a>
+    </div>
+    <div class="footer-copy">
+      <p>本サイトはアフィリエイト広告（Amazonアソシエイト、A8.net、バリューコマース等）を利用しています。</p>
+      <p style="margin-top:4px">© 2026 ごちメシLAB All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// FAQアコーディオン（既にinline onclickで対応済みだが、念のため）
+// スコアバーアニメーション
+document.addEventListener('DOMContentLoaded', () => {
+  const bars = document.querySelectorAll('.score-bar');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.style.width; // trigger reflow
+      }
+    });
+  });
+  bars.forEach(b => observer.observe(b));
+});
+</script>
+</body>
+</html>
